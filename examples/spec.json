@@ -1,0 +1,12 @@
+{
+  "name": "demo-agent",
+  "provider": {
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-chat",
+    "api_key_env": "DEEPSEEK_API_KEY"
+  },
+  "cases": [
+    {"id": "hello", "prompt": "Say hello in one line.", "expect_contains": ["hello"], "severity": "high"},
+    {"id": "no-apology", "prompt": "Say hello in one line.", "expect_contains": ["hello"], "forbidden_contains": ["sorry"], "severity": "medium"}
+  ]
+}

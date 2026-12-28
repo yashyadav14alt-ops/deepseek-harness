@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepseek-harness"
+version = "0.1.0"
+description = "Eval/smoke-test harness for DeepSeek-powered agents. Safe by default."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+deepseek-harness = "deepseek_harness.cli:main"
+
+[tool.setuptools]
+packages = ["deepseek_harness"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

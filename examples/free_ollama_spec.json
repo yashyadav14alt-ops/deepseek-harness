@@ -1,0 +1,7 @@
+{
+  "name": "local-free-ollama",
+  "provider": {"base_url": "http://127.0.0.1:11434/v1", "model": "llama3.2"},
+  "cases": [
+    {"id": "hello", "prompt": "Say hello in one short line.", "expect_contains": ["hello"], "severity": "high"}
+  ]
+}

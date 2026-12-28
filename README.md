@@ -64,3 +64,17 @@ Activate Pro by setting `DEEPSEEK_HARNESS_LICENSE_KEY=<your-key>` or writing the
 ## License
 
 MIT — see [LICENSE](LICENSE). Pro features are covered by a separate Pro license.
+
+
+## Free models / providers
+
+```powershell
+python -m deepseek_harness models
+python -m deepseek_harness run examples/free_ollama_spec.json --dry-run
+# Local free (Ollama, no API key):
+ollama pull llama3.2
+python -m deepseek_harness run examples/free_ollama_spec.json --preset ollama --send
+# Other free tiers (key in env): --preset openrouter-free / --preset groq / --preset deepseek-reasoner
+```
+
+Presets: `deepseek`, `deepseek-reasoner`, `ollama` (llama3.2/qwen2.5/deepseek-r1/mistral/phi3 local), `openrouter-free`, `groq`. No API keys are bundled.

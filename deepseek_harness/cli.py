@@ -82,6 +82,10 @@ def _cmd_run(args):
         result = {"name": spec.get("name") or "deepseek-harness", "score": 100, "grade": "A",
                   "dry_run": True, "passed": True, "cases": cases, "findings": []}
         _write_or_print(render_report(result, args.format), args.output); return 0
+    if getattr(args, "preset", None):
+        from .providers import preset as _preset
+        _p = _preset(args.preset)
+        spec = dict(spec); spec["provider"] = {"base_url": _p["base_url"], "model": _p["model"], "api_key_env": _p["api_key_env"]}
     result = _engine_run(args.spec, spec, args.timeout)
     _write_or_print(render_report(result, args.format), args.output)
     # findings severity for exit code (works for dict or object results)
@@ -115,6 +119,11 @@ def _cmd_pro(args):
           "~/.config/deepseek-harness/license.key, then re-run `deepseek-harness pro`.")
     return 0
 
+def _cmd_models(args):
+    from .providers import render_models
+    print(render_models())
+    return 0
+
 def build_parser():
     p = argparse.ArgumentParser(prog="deepseek-harness", description="Eval/smoke-test harness for DeepSeek-powered agents. Safe by default: no network without --send.")
     sub = p.add_subparsers(dest="command", required=True)
@@ -125,12 +134,17 @@ def build_parser():
     r.add_argument("--format", default="console", choices=["console", "json", "markdown", "html", "sarif"])
     r.add_argument("-o", "--output", default=None)
     r.add_argument("--fail-on", default="high", choices=list(SEVERITY_ORDER))
+    r.add_argument("--preset",
+        choices=["deepseek", "deepseek-reasoner", "ollama", "openrouter-free", "groq"],
+        help="Free provider preset to override spec provider.",
+    )
     r.add_argument("--timeout", type=float, default=30)
     r.set_defaults(func=_cmd_run)
     c = sub.add_parser("check", help="verify environment without network calls")
     c.add_argument("--send", action="store_true"); c.set_defaults(func=_cmd_check)
-    pr = sub.add_parser("pro", help="show Free vs Pro and license activation info")
-    pr.set_defaults(func=_cmd_pro)
+    pr = sub.add_parser("models", help="List free model/provider presets (DeepSeek, Ollama, OpenRouter, Groq).")
+    pr.set_defaults(func=_cmd_models)
+    sub.add_parser("pro", help="show Free vs Pro and license activation info").set_defaults(func=_cmd_pro)
     return p
 
 def main(argv=None):
